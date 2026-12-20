@@ -2,30 +2,36 @@ import { focusAreas } from '../data/projects'
 
 export default function Focus() {
   return (
-    <section id="focus" className="mx-auto max-w-6xl px-6 py-20">
-      <h2 className="text-3xl font-bold tracking-tight text-slate-100">Focus areas</h2>
-      <p className="mt-2 text-slate-400">Where I spend my effort.</p>
+    <section id="focus" className="border-b border-line">
+      <div className="mx-auto max-w-5xl px-6 py-24">
+        <p className="font-mono text-[11px] uppercase tracking-[0.25em]">
+          <span className="text-accent">03</span>
+          <span className="text-faint"> / Focus</span>
+        </p>
+        <h2 className="mt-3 font-display text-4xl font-medium tracking-tight text-paper md:text-5xl">
+          Where I spend my effort
+        </h2>
 
-      <div className="mt-10 grid gap-5 sm:grid-cols-2">
-        {focusAreas.map((f, i) => (
-          <div
-            key={f.title}
-            className="rounded-2xl border border-slate-800 bg-slate-900/40 p-6 transition-colors hover:border-slate-700"
-          >
-            <span
-              className="text-sm font-bold text-transparent"
-              style={{
-                backgroundImage: 'linear-gradient(90deg,#818cf8,#22d3ee)',
-                WebkitBackgroundClip: 'text',
-                backgroundClip: 'text',
-              }}
+        <div className="mt-12 border-t border-line">
+          {focusAreas.map((f, i) => (
+            <div
+              key={f.title}
+              className="grid grid-cols-1 gap-2 border-b border-line py-7 md:grid-cols-12 md:gap-6"
             >
-              {String(i + 1).padStart(2, '0')}
-            </span>
-            <h3 className="mt-2 text-lg font-semibold text-slate-100">{f.title}</h3>
-            <p className="mt-2 text-sm leading-relaxed text-slate-400">{f.body}</p>
-          </div>
-        ))}
+              <div className="md:col-span-1">
+                <span className="font-mono text-xs text-faint">
+                  {String(i + 1).padStart(2, '0')}
+                </span>
+              </div>
+              <div className="md:col-span-4">
+                <h3 className="font-display text-2xl font-medium text-paper">{f.title}</h3>
+              </div>
+              <div className="md:col-span-7">
+                <p className="text-sm leading-relaxed text-muted">{f.body}</p>
+              </div>
+            </div>
+          ))}
+        </div>
       </div>
     </section>
   )

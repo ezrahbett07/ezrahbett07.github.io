@@ -7,7 +7,7 @@ import Footer from './components/Footer'
 
 export default function App() {
   return (
-    <div className="min-h-screen bg-slate-950">
+    <div className="min-h-screen bg-ink font-sans text-paper antialiased">
       <Nav />
       <main>
         <Hero />

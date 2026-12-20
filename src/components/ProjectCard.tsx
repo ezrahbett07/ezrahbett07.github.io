@@ -1,46 +1,59 @@
-import { languageColor, type Project } from '../data/projects'
+import type { Project } from '../data/projects'
 
-export default function ProjectCard({ project }: { project: Project }) {
-  const dot = languageColor[project.language] ?? '#8b949e'
-
+export default function ProjectCard({
+  project,
+  index,
+}: {
+  project: Project
+  index: number
+}) {
   return (
     <a
       href={project.url}
       target="_blank"
       rel="noreferrer"
-      className="group relative flex flex-col rounded-2xl border border-slate-800 bg-slate-900/40 p-6 transition-all duration-200 hover:-translate-y-1 hover:border-slate-600 hover:bg-slate-900/70 hover:shadow-xl hover:shadow-indigo-500/5"
+      className="group block border-b border-line py-7 transition-colors hover:bg-surface"
     >
-      {project.featured && (
-        <span className="absolute right-4 top-4 rounded-full border border-amber-500/30 bg-amber-500/10 px-2 py-0.5 text-[10px] font-medium text-amber-300">
-          Featured
-        </span>
-      )}
-
-      <div className="mb-3 flex items-center gap-2">
-        <span className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: dot }} />
-        <span className="text-xs text-slate-500">{project.language}</span>
-      </div>
-
-      <h3 className="text-lg font-semibold text-slate-100 transition-colors group-hover:text-white">
-        {project.name}
-      </h3>
-
-      <p className="mt-2 flex-1 text-sm leading-relaxed text-slate-400">{project.description}</p>
-
-      <div className="mt-4 flex flex-wrap gap-1.5">
-        {project.stack.map((s) => (
-          <span
-            key={s}
-            className="rounded-md bg-slate-800/60 px-2 py-0.5 text-[11px] text-slate-400"
-          >
-            {s}
+      <div className="grid grid-cols-1 gap-3 md:grid-cols-12 md:items-start md:gap-6">
+        <div className="md:col-span-1">
+          <span className="font-mono text-xs text-faint">
+            {String(index + 1).padStart(2, '0')}
           </span>
-        ))}
-      </div>
+        </div>
 
-      <span className="mt-4 text-sm font-medium text-indigo-400 opacity-0 transition-opacity group-hover:opacity-100">
-        View repo →
-      </span>
+        <div className="md:col-span-4">
+          <div className="flex items-baseline gap-2">
+            <h3 className="font-display text-2xl font-medium text-paper transition-colors group-hover:text-accent">
+              {project.name}
+            </h3>
+            {project.featured && (
+              <span className="font-mono text-[10px] uppercase tracking-[0.15em] text-accent">
+                ★
+              </span>
+            )}
+          </div>
+          <p className="mt-1.5 font-mono text-[10px] uppercase tracking-[0.15em] text-faint">
+            {project.language}
+          </p>
+        </div>
+
+        <div className="md:col-span-6">
+          <p className="text-sm leading-relaxed text-muted">{project.description}</p>
+          <div className="mt-3 flex flex-wrap gap-x-3 gap-y-1">
+            {project.stack.map((s) => (
+              <span key={s} className="font-mono text-[11px] text-faint">
+                {s}
+              </span>
+            ))}
+          </div>
+        </div>
+
+        <div className="md:col-span-1 md:text-right">
+          <span className="inline-block font-mono text-sm text-faint transition-all group-hover:translate-x-1 group-hover:text-accent">
+            →
+          </span>
+        </div>
+      </div>
     </a>
   )
 }
