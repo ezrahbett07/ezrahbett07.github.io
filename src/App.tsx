@@ -1,14 +1,7 @@
+import { Outlet } from 'react-router-dom'
 import Nav from './components/Nav'
-import Hero from './components/Hero'
-import About from './components/About'
-import Projects from './components/Projects'
-import Skills from './components/Skills'
-import Focus from './components/Focus'
-import Contact from './components/Contact'
-import CV from './components/CV'
 import Footer from './components/Footer'
 import WhatsAppButton from './components/WhatsAppButton'
-import Spotlight from './components/Spotlight'
 
 export default function App() {
   return (
@@ -19,16 +12,9 @@ export default function App() {
       >
         Skip to content
       </a>
-      <Spotlight />
       <Nav />
       <main id="main">
-        <Hero />
-        <About />
-        <Projects />
-        <Skills />
-        <Focus />
-        <CV />
-        <Contact />
+        <Outlet />
       </main>
       <Footer />
       <WhatsAppButton />
