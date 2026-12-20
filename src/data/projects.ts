@@ -8,12 +8,15 @@ export interface Project {
 }
 
 export const profile = {
-  name: 'ezrahbett07',
+  name: 'ezrah B.K',
+  handle: 'ezrahbett07',
   title: 'Full-Stack Developer & AI Tooling Specialist',
   tagline: 'Building production tools with test-driven correctness',
-  bio: 'I build production software with a focus on correctness, testing, and AI-assisted development. Everything below is live or runnable — no tutorial clones.',
+  bio: 'I build production software with a focus on correctness, testing, and AI-assisted development. Everything here is live or runnable — no tutorial clones.',
   email: 'ezrahbett07@gmail.com',
   github: 'https://github.com/ezrahbett07',
+  // WhatsApp number in international format, digits only.
+  whatsapp: '254705959109',
 }
 
 export const projects: Project[] = [
@@ -120,6 +123,81 @@ export const projects: Project[] = [
   },
 ]
 
+// Representative terminal preview shown on each project card.
+export const previews: Record<string, { command: string; lines: string[] }> = {
+  forge: {
+    command: 'forge "refactor the auth module"',
+    lines: ['reading 12 files…', 'applying atomic patch…', '✓ 9/9 tests pass'],
+  },
+  cdex: {
+    command: 'dex',
+    lines: ['brain: qwen4-35b-a3b', 'voice ready — ask me anything'],
+  },
+  'repo-mri': {
+    command: 'repo-mri scan .',
+    lines: ['142 files · 3.1k LOC', '2 cycles · 9 dead exports'],
+  },
+  'ai-code-review': {
+    command: 'gh pr review --ai',
+    lines: ['analyzing 14 files changed…', '4 inline comments posted'],
+  },
+  blockwright: {
+    command: 'npm run dev',
+    lines: ['canvas 2d · rAF loop', '✓ 45/45 tests pass'],
+  },
+  pagewright: { command: 'pnpm dev', lines: ['drag-and-drop builder', '→ localhost:3100'] },
+  'sukit-v1': { command: 'pnpm dev', lines: ['modular SaaS platform', '→ localhost:3000'] },
+  quantbot: { command: 'pnpm start', lines: ['research engine online', 'backtesting…'] },
+  PAR5: { command: 'python run_selftests.py', lines: ['5-bar kinematics', '✓ 8/8 suites pass'] },
+  ocdash: { command: 'python ocdash.py', lines: ['sqlite store connected', 'dashboard → :8000'] },
+  scoopwell: { command: 'pnpm dev', lines: ['ice-cream shop', '→ localhost:3000'] },
+  'Laptop-Diagnostic-Tool': {
+    command: './diagnose.ps1',
+    lines: ['battery · disk · thermal', 'report ready'],
+  },
+}
+
+export const highlights: Record<string, string[]> = {
+  forge: [
+    'Streams tool calls live as it works',
+    'Confines every file path to the repo root',
+    'Runs your test suite after edits',
+  ],
+  cdex: [
+    'Falls back to local Ollama when the cloud is slow',
+    'Voice in/out with local Whisper STT',
+    'Guards every shell and file operation',
+  ],
+  'repo-mri': [
+    'Zero runtime dependencies',
+    'Detects churn hotspots and dead exports',
+    '66/66 tests, git-hook ready',
+  ],
+  'ai-code-review': [
+    'Configurable review tones',
+    'Inline PR comments on the diff',
+    'Runs on every pull request via Actions',
+  ],
+  blockwright: [
+    'Real Canvas 2D renderer + rAF loop',
+    '45/45 tests passing',
+    'No external game libraries',
+  ],
+}
+
+export const about = {
+  intro: [
+    "I'm ezrah B.K — a full-stack developer focused on AI tooling and developer experience. I build software where correctness and testing come first.",
+    'My work spans CLI tools, AI agents, web platforms, and robotics — unified by a bias toward shipping things that actually run.',
+  ],
+  principles: [
+    { title: 'Test-driven', body: 'Every project ships with a real test suite, not an afterthought.' },
+    { title: 'CI/CD by default', body: 'Automated builds, checks, and deploys from day one.' },
+    { title: 'AI-assisted', body: 'AI in the loop for speed — correctness and judgment stay human.' },
+    { title: 'Production-first', body: 'Built to run — not just to look good in a screenshot.' },
+  ],
+}
+
 export const skills = {
   Primary: ['TypeScript', 'JavaScript', 'Python', 'Git', 'GitHub Actions'],
   Secondary: ['React', 'Next.js', 'Canvas / WebGL', 'LLM APIs', 'REST APIs'],
@@ -144,10 +222,3 @@ export const focusAreas = [
     body: 'Python AST parsing, code metrics, and repository intelligence.',
   },
 ]
-
-export const languageColor: Record<string, string> = {
-  TypeScript: '#3178c6',
-  JavaScript: '#f1e05a',
-  Python: '#3572A5',
-  PowerShell: '#012456',
-}

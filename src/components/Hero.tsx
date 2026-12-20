@@ -12,7 +12,7 @@ export default function Hero() {
     <section id="top" className="border-b border-line">
       <div className="mx-auto max-w-5xl px-6 pt-28 pb-20 md:pt-36 md:pb-28">
         <p className="mb-8 font-mono text-[11px] uppercase tracking-[0.25em] text-muted">
-          Full-Stack Developer · AI Tooling
+          {profile.title}
         </p>
 
         <h1 className="max-w-3xl font-display text-5xl font-medium leading-[1.04] tracking-tight text-paper md:text-7xl">
@@ -29,7 +29,7 @@ export default function Hero() {
 
         <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
           <a href="#work" className="group font-mono text-sm text-paper">
-            <span className="border-b border-accent pb-1">View selected work</span>
+            <span className="border-b border-accent pb-1">View projects</span>
             <span className="ml-2 inline-block text-accent transition-transform group-hover:translate-x-1">
               →
             </span>

@@ -5,7 +5,7 @@ export default function Focus() {
     <section id="focus" className="border-b border-line">
       <div className="mx-auto max-w-5xl px-6 py-24">
         <p className="font-mono text-[11px] uppercase tracking-[0.25em]">
-          <span className="text-accent">03</span>
+          <span className="text-accent">04</span>
           <span className="text-faint"> / Focus</span>
         </p>
         <h2 className="mt-3 font-display text-4xl font-medium tracking-tight text-paper md:text-5xl">
