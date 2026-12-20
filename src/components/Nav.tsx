@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { profile } from '../data/projects'
-import { FiMenu, FiX } from 'react-icons/fi'
+import { FiMail, FiGithub, FiMessageSquare, FiMenu, FiX } from 'react-icons/fi'
 
 const links = [
   { href: '#about', label: 'About' },
@@ -20,14 +20,8 @@ export default function Nav() {
         aria-label="Primary"
         className="mx-auto flex max-w-5xl items-center justify-between px-6 py-4"
       >
-        <a
-          href="#top"
-          className="flex items-center gap-2.5"
-          onClick={() => setOpen(false)}
-        >
-          <span className="grid h-7 w-7 place-items-center border border-line font-mono text-xs font-bold text-accent">
-            e7
-          </span>
+        <a href="#top" className="flex items-center gap-2.5" onClick={() => setOpen(false)}>
+          <span className="grid h-7 w-7 place-items-center border border-line font-mono text-xs font-bold text-accent">e7</span>
           <span className="font-mono text-sm font-medium text-paper">{profile.name}</span>
         </a>
 
@@ -45,12 +39,30 @@ export default function Nav() {
 
         <div className="flex items-center gap-3">
           <a
+            href={`mailto:${profile.email}`}
+            className="hidden font-mono text-[11px] uppercase tracking-[0.15em] text-muted transition-colors hover:text-paper sm:inline"
+            title="Email"
+          >
+            <FiMail className="h-4 w-4" />
+          </a>
+
+          <a
             href={profile.github}
             target="_blank"
             rel="noreferrer"
             className="hidden font-mono text-[11px] uppercase tracking-[0.15em] text-muted transition-colors hover:text-paper sm:inline"
           >
             GitHub ↗
+          </a>
+
+          <a
+            href={`https://wa.me/${profile.whatsapp}`}
+            target="_blank"
+            rel="noreferrer"
+            className="hidden font-mono text-[11px] uppercase tracking-[0.15em] text-muted transition-colors hover:text-paper sm:inline"
+            title="WhatsApp"
+          >
+            <FiMessageSquare className="h-4 w-4" />
           </a>
 
           <button
@@ -79,6 +91,14 @@ export default function Nav() {
                 {l.label}
               </a>
             ))}
+<a
+            href={`mailto:${profile.email}`}
+            onClick={() => setOpen(false)}
+            className="py-3.5 font-mono text-[12px] uppercase tracking-[0.15em] text-accent"
+            title="Email"
+          >
+            <FiMail className="h-4 w-4" /> Email
+          </a>
             <a
               href={profile.github}
               target="_blank"
@@ -87,6 +107,16 @@ export default function Nav() {
               className="py-3.5 font-mono text-[12px] uppercase tracking-[0.15em] text-accent"
             >
               GitHub ↗
+            </a>
+            <a
+              href={`https://wa.me/${profile.whatsapp}`}
+              target="_blank"
+              rel="noreferrer"
+              onClick={() => setOpen(false)}
+              className="py-3.5 font-mono text-[12px] uppercase tracking-[0.15em] text-accent"
+              title="WhatsApp"
+            >
+              <FiMessageSquare className="h-4 w-4" /> WhatsApp
             </a>
           </div>
         </div>
