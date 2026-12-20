@@ -11,13 +11,15 @@
   --color-line: #24252a;
   --color-paper: #e9e7e2;
   --color-muted: #8c8b85;
-  --color-faint: #56554f;
+  --color-faint: #83817a;
   --color-accent: #d9a441;
 }
 
 @layer base {
-  html {
-    scroll-behavior: smooth;
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
   }
   body {
     background-color: var(--color-ink);
@@ -29,6 +31,18 @@
   ::selection {
     background: var(--color-accent);
     color: var(--color-ink);
+  }
+  :focus-visible {
+    outline: 1px solid var(--color-accent);
+    outline-offset: 3px;
+    outline-style: solid;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  [tabindex]:focus-visible {
+    outline: 1px solid var(--color-accent);
+    outline-offset: 3px;
   }
 }
 

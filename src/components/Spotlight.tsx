@@ -1,9 +1,20 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 export default function Spotlight() {
   const ref = useRef<HTMLDivElement>(null)
+  const [enabled, setEnabled] = useState(false)
+
+  // Respect prefers-reduced-motion: no moving light for those users.
+  useEffect(() => {
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)')
+    setEnabled(!mq.matches)
+    const onChange = () => setEnabled(!mq.matches)
+    mq.addEventListener('change', onChange)
+    return () => mq.removeEventListener('change', onChange)
+  }, [])
 
   useEffect(() => {
+    if (!enabled) return
     const el = ref.current
     if (!el) return
 
@@ -13,7 +24,7 @@ export default function Spotlight() {
     let curY = targetY
     let raf = 0
     let running = false
-    const ease = 0.06 // lower = slower, lazier trailing follow
+    const ease = 0.06
 
     const tick = () => {
       curX += (targetX - curX) * ease
@@ -23,10 +34,6 @@ export default function Spotlight() {
       if (Math.abs(targetX - curX) > 0.5 || Math.abs(targetY - curY) > 0.5) {
         raf = requestAnimationFrame(tick)
       } else {
-        curX = targetX
-        curY = targetY
-        el.style.setProperty('--sx', `${curX}px`)
-        el.style.setProperty('--sy', `${curY}px`)
         running = false
       }
     }
@@ -50,7 +57,9 @@ export default function Spotlight() {
       window.removeEventListener('mousemove', onMove)
       cancelAnimationFrame(raf)
     }
-  }, [])
+  }, [enabled])
+
+  if (!enabled) return null
 
   return (
     <div

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="/favicon.svg" />
+    <meta name="description" content="404 — Page not found" />
+    <link rel="canonical" href="https://ezrahbett07.github.io/404.html" />
+    <meta property="og:title" content="404 — Page not found" />
+    <meta property="og:description" content="The page you're looking for doesn't exist." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary" />
+    <title>404 — Page not found</title>
+    <script defer src="/src/main.tsx"></script>
+    <script>
+      window.location.pathname = '/'
+    </script>
+  </head>
+  <body>
+    <div id="root">
+      <script>
+        var path = window.location.pathname;
+        document.write('<div class="flex min-h-screen flex-col items-center justify-center bg-ink text-paper px-6">');
+        document.write('<h1 class="font-mono text-9xl font-bold text-accent">404</h1>');
+        document.write('<p class="font-mono text-xl text-muted mb-6">Page not found</p>');
+        document.write('<a href="/" class="font-mono text-sm text-accent underline hover:text-paper">Return home</a>');
+        document.write('</div>');
+      </script>
+    </div>
+  </body>
+</html>

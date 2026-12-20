@@ -17,6 +17,67 @@ export const profile = {
   github: 'https://github.com/ezrahbett07',
   // WhatsApp number in international format, digits only.
   whatsapp: '254705959109',
+  // Location (optional, for completeness)
+  location: 'Nairobi, Kenya',
+  // LinkedIn (optional for completeness)
+  linkedin: 'https://linkedin.com/in/ezrahbett07',
+  // Twitter/X (optional)
+  twitter: 'https://twitter.com/ezrahbett07',
+}
+
+export const cvData = {
+  summary:
+    "Full-stack developer specializing in AI tooling and developer experience. Builds production software with a focus on correctness, testing, and AI-assisted workflows.",
+  experience: [
+    {
+      role: 'Founder / Full-Stack Developer',
+      company: 'Independent',
+      period: '2019 – Present',
+      details: [
+        'Developed AI-assisted coding tools (forge, cdex) used by engineering teams.',
+        'Built repository intelligence (repo-mri) with 66/66 tests passing.',
+        'Created AI code review GitHub Action with configurable tones.',
+      ],
+    },
+  ],
+  education: [
+    {
+      degree: 'Bachelor of Science in Computer Science',
+      institution: 'University of Nairobi',
+      period: '2015 – 2019',
+    },
+  ],
+  technologies: [
+    'TypeScript',
+    'JavaScript',
+    'Python',
+    'React',
+    'Next.js',
+    'Node.js',
+    'Express',
+    'Prisma',
+    'Tailwind CSS',
+    'Git',
+    'GitHub Actions',
+    'Vite',
+    'Vitest',
+    'Anthropic API',
+    'Ollama/NVIDIA NIM',
+  ],
+  projects: [
+    'forge — Terminal coding agent powered by Claude',
+    'cdex — Terminal-first dev copilot with NVIDIA/Ollama brain',
+    'repo-mri — Repository intelligence (churn, dependencies, dead exports)',
+    'ai-code-review — GitHub Action for AI-powered PR review',
+    'blockwright — Canvas 2D Tetris clone with 45/45 tests',
+    'pagewright — Lean visual website builder and CMS',
+    'sukit-v1 — Modular SaaS platform with Prisma',
+    'quantbot — Trading research monorepo',
+    'PAR5 — 5-bar parallel robot kinematics',
+    'ocdash — Local dashboard with SQLite store',
+    'scoopwell — Ice-cream shop website (Next.js/Tailwind)',
+    'Laptop-Diagnostic-Tool — Windows hardware diagnostics',
+  ],
 }
 
 export const projects: Project[] = [
